@@ -85,6 +85,9 @@ Personal reference collection built from CTF rooms, labs, and authorized engagem
 - [Windows PrivEsc Cheatsheet](https://shubhamkumar212004-hash.github.io/ActiveDirectory/11-WindowsPrivilege-escalation/Windows%20PrivEsc%20Cheatsheet.html)
 - [windows detailed privesc](https://shubhamkumar212004-hash.github.io/ActiveDirectory/11-WindowsPrivilege-escalation/Windows-PrivEsc.html)
 
+## 12 - Hash Cracking
+- [Hash Cracking](https://shubhamkumar212004-hash.github.io/ActiveDirectory/12-Hash-cracking/hash.html)
+
 ## Usage
 Open any `.html` file directly in a browser — each is self-contained with no external dependencies.
 
