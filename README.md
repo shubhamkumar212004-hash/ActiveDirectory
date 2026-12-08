@@ -10,6 +10,7 @@ Personal reference collection built from CTF rooms, labs, and authorized engagem
 - [AD Attack Playbook](https://shubhamkumar212004-hash.github.io/ActiveDirectory/1-Enumeration/AD%20Attack%20Playbook.html)
 - [AD Enumeration — Master Field Reference](https://shubhamkumar212004-hash.github.io/ActiveDirectory/1-Enumeration/AD%20Enumeration%20%E2%80%94%20Master%20Field%20Reference.html)
 - [hidden-enum](https://shubhamkumar212004-hash.github.io/ActiveDirectory/1-Enumeration/hidden-enum.html)
+- [Intial Access](https://shubhamkumar212004-hash.github.io/ActiveDirectory/1-Enumeration/Initial%20Access%20%E2%80%94%20All-in-One%20Cheatsheet.html)
 
 ## 2 — File Transfer
 - [File Transfer Cheatsheet](https://shubhamkumar212004-hash.github.io/ActiveDirectory/2-File%20Transfer/File%20Transfer%20Cheatsheet.html)
