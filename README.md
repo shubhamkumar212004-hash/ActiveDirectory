@@ -84,7 +84,7 @@ Personal reference collection built from CTF rooms, labs, and authorized engagem
 ## 11 — Windows Privilege Escalation
 - [Windows PrivEsc Cheatsheet](https://shubhamkumar212004-hash.github.io/ActiveDirectory/11-WindowsPrivilege-escalation/Windows%20PrivEsc%20Cheatsheet.html)
 - [windows detailed privesc](https://shubhamkumar212004-hash.github.io/ActiveDirectory/11-WindowsPrivilege-escalation/Windows-PrivEsc.html)
-- [OSCP-WINDOWS-PRIVESC-WALKTHROUGH](https://shubhamkumar212004-hash.github.io/ActiveDirectory/11-WindowsPrivilege-escalation/Windows%20Privilege%20Escalation%20Walkthrough.html))
+- [OSCP-WINDOWS-PRIVESC-WALKTHROUGH](https://shubhamkumar212004-hash.github.io/ActiveDirectory/11-WindowsPrivilege-escalation/Windows%20Privilege%20Escalation%20Walkthrough.html)
 
 ## 12 - Hash Cracking
 - [Hash Cracking](https://shubhamkumar212004-hash.github.io/ActiveDirectory/12-Hash-cracking/hash.html)
