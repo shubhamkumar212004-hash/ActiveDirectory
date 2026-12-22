@@ -63,6 +63,7 @@ Personal reference collection built from CTF rooms, labs, and authorized engagem
 
 ## 6 — Proxy
 - [Pivoting & Port Forwarding — Field Reference](https://shubhamkumar212004-hash.github.io/ActiveDirectory/6-Proxy/Pivoting%20%26%20Port%20Forwarding%20%E2%80%94%20Field%20Reference.html)
+- [OSCP-PORT-FORWARD](https://shubhamkumar212004-hash.github.io/ActiveDirectory/6-Proxy/Port_Redirection_SSH_Tunneling.html)
 
 ## 7 — Bloodhound
 - [BloodHound — Complete Setup & Troubleshooting Guide](https://shubhamkumar212004-hash.github.io/ActiveDirectory/7-Bloodhound/BloodHound%20%E2%80%94%20Complete%20Setup%20%26%20Troubleshooting%20Guide.html)
