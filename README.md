@@ -91,6 +91,9 @@ Personal reference collection built from CTF rooms, labs, and authorized engagem
 ## 12 - Hash Cracking
 - [Hash Cracking](https://shubhamkumar212004-hash.github.io/ActiveDirectory/12-Hash-cracking/hash.html)
 
+## 13 - Client Side 
+-[client Side](https://shubhamkumar212004-hash.github.io/ActiveDirectory/13-%20Client-Side-Attack/ClientSideAttacks.html)
+
 ## Usage
 Open any `.html` file directly in a browser — each is self-contained with no external dependencies.
 
