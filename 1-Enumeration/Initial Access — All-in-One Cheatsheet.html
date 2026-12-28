@@ -258,6 +258,10 @@ ssh user@$IP -p 2222
     <pre>
 ssh -Q key
 ssh -vvv user@$IP
+ssh -o HostKeyAlgorithms=+ssh-rsa -p 2222 user@$IP
+ssh -o HostKeyAlgorithms=+ssh-rsa \
+    -o PubkeyAcceptedAlgorithms=+ssh-rsa \
+    user@$IP
     </pre>
     <p>
         Check the debug output and update the SSH client/server configuration
