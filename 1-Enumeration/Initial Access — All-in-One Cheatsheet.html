@@ -111,13 +111,177 @@ msfconsole -q -x "use exploit/windows/ftp/solarwinds_serv-u_ssh; set RHOSTS $IP;
 # success ho to upload path check karo /var/www, /etc/cron.d writable hai ya nahi</pre>
 </section>
 
+
 <section id="ssh">
-<h2>03 · SSH — port 22</h2>
-<pre>ssh user@$IP -p 22
-hydra -l user -P rockyou.txt ssh://$IP   # weak creds hi max cases mein kaam karta hai
-ssh-audit $IP                             # version/weak algo check</pre>
-<p>Direct exploit rare hai — default/weak creds, leaked private keys (<code>id_rsa</code> from other service), ya LFI se key chori ye real path hote hain.</p>
+    <h2>03 · SSH — Port 22</h2>
+
+    <h3>Basic Enumeration</h3>
+    <pre>
+ssh user@$IP -p 22
+ssh-audit $IP
+nc -nv $IP 22
+    </pre>
+
+    <h3>Brute Force (Weak Credentials)</h3>
+    <pre>
+hydra -l user -P /usr/share/wordlists/rockyou.txt ssh://$IP
+    </pre>
+    <p><strong>Note:</strong> Only perform password testing in authorized labs.</p>
+
+    <h3>SSH Private Key Enumeration</h3>
+    <p>Private key ka filename aur extension fixed nahi hota.</p>
+
+    <strong>Common Linux Locations:</strong>
+    <pre>
+/home/user/.ssh/id_rsa
+/home/user/.ssh/id_ed25519
+/home/user/.ssh/id_ecdsa
+/root/.ssh/id_rsa
+    </pre>
+
+    <strong>Common Windows Locations:</strong>
+    <pre>
+C:\Users\username\.ssh\id_rsa
+C:\Users\username\.ssh\id_ed25519
+C:\Users\username\.ssh\config
+    </pre>
+
+    <strong>Possible Private Key Filenames:</strong>
+    <pre>
+id_rsa
+id_ed25519
+server_key
+private.pem
+backup
+prod_access
+ssh_key.txt
+    </pre>
+
+    <h3>Search for Private Keys (Linux)</h3>
+
+    <strong>Search Common Filenames:</strong>
+    <pre>
+find /home /root -type f \( -name "id_rsa" -o -name "id_ed25519" -o -name "*.pem" -o -name "*.key" \) 2>/dev/null
+    </pre>
+
+    <strong>Search Using Private Key Headers:</strong>
+    <pre>
+grep -rl "BEGIN OPENSSH PRIVATE KEY" /home /root 2>/dev/null
+grep -rl "BEGIN RSA PRIVATE KEY" /home /root 2>/dev/null
+grep -rl "BEGIN EC PRIVATE KEY" /home /root 2>/dev/null
+    </pre>
+
+    <h3>SSH Login Using Private Key</h3>
+    <pre>
+chmod 600 /path/to/private_key
+ssh -i /path/to/private_key user@$IP -p 22
+    </pre>
+    <p>If the private key is encrypted, its passphrase may also be required.</p>
+
+    <h3>SSH Host Key Verification & Login Problems</h3>
+
+    <strong>1. REMOTE HOST IDENTIFICATION HAS CHANGED!</strong>
+    <p>
+        Reason: Target ka SSH host key change ho gaya hai, ya known_hosts
+        mein purana fingerprint stored hai. Lab VM reset/rebuild hone par bhi ho sakta hai.
+    </p>
+    <pre>
+ssh-keygen -R $IP
+ssh user@$IP
+    </pre>
+    <p>
+        <strong>Important:</strong> New fingerprint ko trusted source se verify
+        karne ke baad hi accept karo. Host key change MITM attack ka indication
+        bhi ho sakta hai.
+    </p>
+
+    <strong>2. Host Key Verification Failed</strong>
+    <p>
+        Reason: Host key verification unsuccessful. Known_hosts entry,
+        fingerprint aur server identity verify karo.
+    </p>
+    <pre>
+ssh-keygen -F $IP
+ssh-keyscan -H $IP
+    </pre>
+    <p>ssh-keyscan sirf fingerprint collect karta hai; authenticity verify nahi karta.</p>
+
+    <strong>3. Permission Denied (publickey)</strong>
+    <p>
+        Reason: Wrong username, incorrect private key, missing authorized key
+        ya server par public-key authentication configuration issue.
+    </p>
+    <pre>
+ssh -v -i /path/to/private_key user@$IP
+ssh -vvv -i /path/to/private_key user@$IP
+    </pre>
+
+    <strong>4. Bad Permissions / Unprotected Private Key File</strong>
+    <p>Reason: Private key file permissions too open hain.</p>
+    <pre>
+chmod 600 /path/to/private_key
+ssh -i /path/to/private_key user@$IP
+    </pre>
+
+    <strong>5. Connection Refused</strong>
+    <p>
+        Reason: SSH service running nahi hai, port incorrect hai,
+        ya firewall connection block kar raha hai.
+    </p>
+    <pre>
+nmap -sV -p 22 $IP
+nc -nv $IP 22
+    </pre>
+
+    <strong>6. Connection Timed Out</strong>
+    <p>
+        Reason: Network connectivity, VPN, routing ya firewall issue.
+    </p>
+    <pre>
+ping -c 4 $IP
+ip route
+nmap -Pn -p 22 $IP
+    </pre>
+
+    <strong>7. Wrong Port</strong>
+    <p>SSH default port 22 ke alawa kisi aur port par bhi run ho sakta hai.</p>
+    <pre>
+nmap -p- --open $IP
+ssh user@$IP -p 2222
+    </pre>
+
+    <strong>8. Unsupported Key / Algorithm</strong>
+    <p>
+        Reason: Client aur server ke supported host-key algorithms
+        ya authentication algorithms match nahi kar rahe.
+    </p>
+    <pre>
+ssh -Q key
+ssh -vvv user@$IP
+    </pre>
+    <p>
+        Check the debug output and update the SSH client/server configuration
+        where possible. Avoid enabling obsolete algorithms unless explicitly
+        required in an isolated lab.
+    </p>
+
+    <h3>Realistic SSH Attack Paths</h3>
+    <ol>
+        <li>Weak/default SSH credentials.</li>
+        <li>Leaked private key (<code>id_rsa</code>) from another service.</li>
+        <li>Private key exposed through backups or misconfigured directories.</li>
+        <li>Private key disclosure through LFI, if the application can access the file.</li>
+        <li>Reused credentials from other compromised services.</li>
+    </ol>
+
+    <p>
+        <strong>OSCP Tip:</strong> Direct SSH exploitation is relatively uncommon.
+        Focus on credential discovery, accessible files, SSH key exposure and
+        password reuse. Check <code>.ssh</code> directories and user home
+        directories during authorized enumeration.
+    </p>
 </section>
+
 
 <section id="smtp">
 <h2>04 · SMTP (25) — 10 famous RCE/abuse techniques (beginner steps)</h2>
